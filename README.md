@@ -55,6 +55,7 @@ ssh -p 2222 -L 3000:<grafana-service-ip>:80 vboxuser@127.0.0.1
 ```
 
 ![Grafana: Node Exporter / Nodes](docs/grafana.png)
+![Grafana: disk and network](docs/grafana-disk-network.png)
 
 The gaps in the graphs are periods when the virtual machine was switched off.
 
