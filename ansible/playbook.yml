@@ -1,0 +1,26 @@
+---
+- name: Deploy todo app on the lab server
+  hosts: lab
+  become: true
+  vars:
+    repo_dir: "{{ playbook_dir }}/.."
+  tasks:
+    - name: Docker service is enabled and running
+      ansible.builtin.systemd:
+        name: docker
+        enabled: true
+        state: started
+
+    - name: Build and start the todo container
+      ansible.builtin.command:
+        cmd: docker compose up -d --build
+        chdir: "{{ repo_dir }}"
+      register: compose_result
+      changed_when: "'Started' in compose_result.stderr or 'Created' in compose_result.stderr"
+
+    - name: Todo app answers on port 8080
+      ansible.builtin.uri:
+        url: http://127.0.0.1:8080
+        status_code: 200
+      retries: 5
+      delay: 3
